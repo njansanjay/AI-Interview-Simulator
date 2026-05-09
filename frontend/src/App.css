@@ -672,3 +672,31 @@ body {
     font-size: 30px;
   }
 }
+.hero-logo {
+  width: 110px;
+
+  margin-top: 10px;
+  margin-bottom: 20px;
+
+  opacity: 0.95;
+
+  animation: floatLogo 4s ease-in-out infinite;
+
+  filter:
+    drop-shadow(0 10px 25px rgba(20,184,166,0.2));
+}
+
+@keyframes floatLogo {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}

@@ -735,11 +735,12 @@ if (!token) {
     <div className="badge">
       🚀 AI Powered Mock Interviews
     </div>
-            <img
-  src="/logo1.ico"
-  alt="AI Logo"
-  className="hero-logo"
-/>
+    <img
+      src="/logo.png"
+      alt="AI Logo"
+      className="hero-logo"
+    />
+
     <h1>
       Crack Technical <span>Interviews</span>
       <br />
