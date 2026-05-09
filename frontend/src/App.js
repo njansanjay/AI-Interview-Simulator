@@ -36,6 +36,7 @@ function App() {
   const [users, setUsers] = useState([]);
   const [results, setResults] = useState([]);
   const [showAuth, setShowAuth] = useState(false);
+  const [page, setPage] = useState("home");
 
 useEffect(() => {
   const savedToken = localStorage.getItem("token");
@@ -136,6 +137,7 @@ useEffect(() => {
   localStorage.setItem("token", data.token);
 
   setRole(data.role);
+  setPage("home");
   localStorage.setItem("role", data.role);
 
   if (data.role === "student") {
@@ -334,8 +336,15 @@ const startEdit = (q) => {
 
 const logout = () => {
   localStorage.clear();
+
   setToken("");
   setRole(null);
+
+  setPage("home");
+
+  setQuestion("");
+  setQuickQuestion("");
+  setResult(null);
 };
 
 // update
@@ -969,6 +978,85 @@ return (
     </button>
   )}
 </div>
+
+{page !== "home" && (
+  <button
+    className="secondary"
+    onClick={() => setPage("home")}
+    style={{ marginBottom: "20px" }}
+  >
+    ← Back to Home
+  </button>
+)}
+
+{page === "home" && (
+  <>
+
+    <div className="dashboard-hero">
+
+      <h1>
+        Welcome back, {name || "Student"} 👋
+      </h1>
+
+      <p>
+        Ready to practice your next interview?
+      </p>
+
+    </div>
+
+    <div className="dashboard-grid">
+
+      <div
+        className="dashboard-card"
+        onClick={() => setPage("interview")}
+      >
+        <h2>🎯 Start Interview</h2>
+
+        <p>
+          Begin full AI mock interview with timer
+          and scoring.
+        </p>
+      </div>
+
+      <div
+        className="dashboard-card"
+        onClick={() => setPage("practice")}
+      >
+        <h2>⚡ Quick Practice</h2>
+
+        <p>
+          Practice topic-wise technical questions.
+        </p>
+      </div>
+
+      <div
+        className="dashboard-card"
+        onClick={() => setPage("dashboard")}
+      >
+        <h2>📊 Dashboard</h2>
+
+        <p>
+          View leaderboard and interview history.
+        </p>
+      </div>
+
+      {role === "admin" && (
+        <div
+          className="dashboard-card"
+          onClick={() => setPage("admin")}
+        >
+          <h2>⚙ Admin Panel</h2>
+
+          <p>
+            Manage users, questions, and results.
+          </p>
+        </div>
+      )}
+
+    </div>
+
+  </>
+)}
 {/* <h2>🔐 Admin Login</h2>
 
 <input
@@ -1001,6 +1089,9 @@ return (
 )}
 <hr />
 <br></br> */}
+
+{page === "interview" && (
+<>
 {/* 🧑‍🎓 Student Interview */}
 <div className="card">
   <h2>🧑‍🎓 Student Interview</h2>
@@ -1052,11 +1143,14 @@ return (
     <p>Feedback: {result.feedback}</p>
   </div>
 )}
+
   </div>
 )}
-
+</>
+)}
     
-
+{page === "practice" && (
+<>
 
 {/* ⚡ Quick Practice */}
 <div className="card">
@@ -1109,7 +1203,11 @@ return (
 )}
   </div>
 )}
+</>
+)}
 
+{page === "dashboard" && (
+<>
 
     {/* Admin Panel */}
     <div className="card">
@@ -1188,9 +1286,12 @@ onClick={() => deleteLeaderboard(item.id)}  >
   </ul>
 )}
 
-<hr />
-      {role === "admin" && (
-  <>
+</div>
+</>
+)}
+
+{page === "admin" && role === "admin" && (
+<>
       
       <h2>⚙ Admin Panel</h2>
       <h2>📋 All Questions</h2>
@@ -1245,7 +1346,7 @@ onClick={() => deleteLeaderboard(item.id)}  >
       
 )}
 
-{role === "admin" && (
+{page === "admin" && role === "admin" && (
   <div>
     <h2>Admin Dashboard</h2>
 
@@ -1295,11 +1396,6 @@ onClick={() => deleteLeaderboard(item.id)}  >
 
   </div>
 )}
-
-    </div>
-    
-    
-
 
   </div>
 
