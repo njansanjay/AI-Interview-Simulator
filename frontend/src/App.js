@@ -700,7 +700,7 @@ if (!token) {
 
       {/* NAVBAR */}
       <nav className="navbar">
-        <h2 className="logo">🎯 AI Interview Simulator</h2>
+        <h2 className="logo">AI Interview Simulator</h2>
 
         <div>
           <button
