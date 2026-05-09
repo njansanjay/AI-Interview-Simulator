@@ -35,6 +35,7 @@ function App() {
   const [invalidTopic, setInvalidTopic] = useState(false);
   const [users, setUsers] = useState([]);
   const [results, setResults] = useState([]);
+  const [showAuth, setShowAuth] = useState(false);
 
 useEffect(() => {
   const savedToken = localStorage.getItem("token");
@@ -708,113 +709,252 @@ useEffect(() => {
 
 if (!token) {
   return (
-    
-    <div className="login-container">
-  <div className="login-box">
-      <h1>Login</h1>
+    <div>
 
-      <button onClick={() => setLoginMode("student")}>
-        Student Login
-      </button>
-        
-      <button 
-      className="secondary"
-      onClick={() => setLoginMode("admin")}>
-        Admin Login
-      </button>
+      {/* NAVBAR */}
+      <nav className="navbar">
+        <h2 className="logo">🎯 AI Interview Simulator</h2>
 
-      <br /><br />
-
-      {loginMode === "student" && (
-        <>
-
-<GoogleLogin
-  clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}
-  onSuccess={credentialResponse => {
-    fetch(`${API_URL}/google-login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        token: credentialResponse.credential
-      })
-    })
-    .then(res => res.json())
-    .then(data => {
-      if (data.success) {
-        setToken(data.token);
-        localStorage.setItem("token", data.token);
-        setRole("student");
-        localStorage.setItem("role", "student");
-        setName(data.name); // from Google
-      }
-    });
-  }}
-  onError={() => {
-    console.log("Login Failed");
-  }}
-/>
-
-          <input
-            placeholder="Email"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-          />
-          <br />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          <button onClick={handleLogin}>Login</button>
+        <div>
+          <button
+            className="secondary"
+            onClick={() => {
+              setShowAuth(true);
+              setLoginMode("student");
+            }}
+          >
+            Login
+          </button>
 
           <button
             onClick={() => {
-              fetch(`${API_URL}/signup`, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                  email: username,
-                  password: password
-                })
-              })
-                .then(res => res.json())
-                .then(data => {
-                  alert(data.success ? "Signup success" : "User exists");
-                });
+              setShowAuth(true);
+              setLoginMode("student");
             }}
           >
             Signup
           </button>
-        </>
+        </div>
+      </nav>
+
+      {/* HERO SECTION */}
+<section className="hero">
+
+  <div className="bg-blur blur1"></div>
+  <div className="bg-blur blur2"></div>
+
+  <div className="hero-content">
+
+    <div className="badge">
+      🚀 AI Powered Mock Interviews
+    </div>
+
+    <h1>
+      Crack Technical <span>Interviews</span>
+      <br />
+      with AI
+    </h1>
+
+    <p>
+      Practice real interview questions, receive AI-generated
+      feedback, improve communication skills using voice answers,
+      and compete on live leaderboards.
+    </p>
+
+    <div className="hero-buttons">
+      <button
+        className="hero-btn"
+        onClick={() => {
+          setShowAuth(true);
+          setLoginMode("student");
+        }}
+      >
+        Start Practicing
+      </button>
+
+      <button className="secondary hero-secondary">
+        Explore Features
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+      {/* FEATURES */}
+<section className="features">
+
+  <div className="feature-card">
+    <div className="icon">🎤</div>
+    <h3>Voice Interviews</h3>
+    <p>
+      Answer questions naturally using speech recognition.
+    </p>
+  </div>
+
+  <div className="feature-card">
+    <div className="icon">🤖</div>
+    <h3>AI Feedback</h3>
+    <p>
+      Get instant scoring and feedback for every response.
+    </p>
+  </div>
+
+  <div className="feature-card">
+    <div className="icon">⚡</div>
+    <h3>Quick Practice</h3>
+    <p>
+      Generate topic-based interview questions instantly.
+    </p>
+  </div>
+
+  <div className="feature-card">
+    <div className="icon">🏆</div>
+    <h3>Leaderboard</h3>
+    <p>
+      Track performance and compete with other students.
+    </p>
+  </div>
+
+</section>
+
+      {/* AUTH MODAL */}
+      {showAuth && (
+        <div className="login-container">
+
+          <div className="login-box">
+
+            <button
+              className="close-btn"
+              onClick={() => setShowAuth(false)}
+            >
+              ✖
+            </button>
+
+            <h1>
+              {loginMode === "admin"
+                ? "Admin Login"
+                : "Student Login"}
+            </h1>
+
+            <div style={{ marginBottom: "15px" }}>
+              <button
+                onClick={() => setLoginMode("student")}
+              >
+                Student
+              </button>
+
+              <button
+                className="secondary"
+                onClick={() => setLoginMode("admin")}
+              >
+                Admin
+              </button>
+            </div>
+
+            {loginMode === "student" && (
+              <>
+                <GoogleLogin
+                  onSuccess={credentialResponse => {
+                    fetch(`${API_URL}/google-login`, {
+                      method: "POST",
+                      headers: {
+                        "Content-Type": "application/json"
+                      },
+                      body: JSON.stringify({
+                        token: credentialResponse.credential
+                      })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                      if (data.success) {
+                        setToken(data.token);
+                        localStorage.setItem("token", data.token);
+
+                        setRole("student");
+                        localStorage.setItem("role", "student");
+
+                        setName(data.name);
+                      }
+                    });
+                  }}
+                  onError={() => {
+                    console.log("Login Failed");
+                  }}
+                />
+
+                <input
+                  placeholder="Email"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                />
+
+                <input
+                  type="password"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+
+                <button onClick={handleLogin}>
+                  Login
+                </button>
+
+                <button
+                  className="secondary"
+                  onClick={() => {
+                    fetch(`${API_URL}/signup`, {
+                      method: "POST",
+                      headers: {
+                        "Content-Type": "application/json"
+                      },
+                      body: JSON.stringify({
+                        email: username,
+                        password: password
+                      })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                      alert(
+                        data.success
+                          ? "Signup success"
+                          : "User exists"
+                      );
+                    });
+                  }}
+                >
+                  Signup
+                </button>
+              </>
+            )}
+
+            {loginMode === "admin" && (
+              <>
+                <input
+                  placeholder="Admin username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                />
+
+                <input
+                  type="password"
+                  placeholder="Admin password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+
+                <button onClick={handleLogin}>
+                  Login as Admin
+                </button>
+              </>
+            )}
+
+          </div>
+        </div>
       )}
 
-      {loginMode === "admin" && (
-        <>
-          <input
-            placeholder="Admin username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-          />
-
-          <input
-            type="password"
-            placeholder="Admin password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          <button onClick={handleLogin}>Login as Admin</button>
-        </>
-      )}
-      </div>
-</div>
-);
+    </div>
+  );
 }
 
 return (
