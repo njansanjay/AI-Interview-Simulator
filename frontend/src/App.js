@@ -736,7 +736,7 @@ if (!token) {
       🚀 AI Powered Mock Interviews
     </div>
     <img
-      src="/logo.png"
+      src="/logo1.ico"
       alt="AI Logo"
       className="hero-logo"
     />
