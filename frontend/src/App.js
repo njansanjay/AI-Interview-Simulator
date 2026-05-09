@@ -9,12 +9,10 @@ function App() {
   const [username, setUsername] = useState(""); 
   const [password, setPassword] = useState("");
   const [role, setRole] = useState(null);
-  const [loggedIn, setLoggedIn] = useState(false);
   const [question, setQuestion] = useState("");
   const [quickQuestion, setQuickQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState(null);
-  const [listening, setListening] = useState(false);
   const [newQuestion, setNewQuestion] = useState("");
   const [newTopic, setNewTopic] = useState("");
   const [adminMsg, setAdminMsg] = useState("");
@@ -37,6 +35,7 @@ function App() {
   const [results, setResults] = useState([]);
   const [showAuth, setShowAuth] = useState(false);
   const [page, setPage] = useState("home");
+  const [listening, setListening] = useState(false);
 
 useEffect(() => {
   const savedToken = localStorage.getItem("token");
@@ -246,7 +245,7 @@ if (mode === "interview") {
 
     return () => clearTimeout(t);
   }
-}, [locked]);
+}, [locked, mode]);
 
   // fetch all questions
 const fetchQuestions = () => {
@@ -317,15 +316,7 @@ const deleteAdminResult = (id) => {
     .then(() => loadUsers()); // reload everything
 };
 
-const loadResults = () => {
-  fetch(`${API_URL}/admin/results`, {
-    headers: {
-      Authorization: "Bearer " + localStorage.getItem("token")
-    }
-  })
-    .then(res => res.json())
-    .then(data => setResults(data));
-};
+
 
 // start editing
 const startEdit = (q) => {
@@ -424,7 +415,7 @@ const nextQuickQuestion = async () => {
 };
 
 
-const handleAutoNext = () => {
+const handleAutoNext = React.useCallback(() => {
   const updatedScores = scores;
 
   const next = currentIndex + 1;
@@ -445,7 +436,9 @@ const handleAutoNext = () => {
     score: avg.toFixed(2),
     total: 10
   })
+  
 })
+
   .then(res => res.json())
   .then(data => {
     console.log("SAVE RESULT:", data);
@@ -464,7 +457,9 @@ alert("Interview Finished! Avg Score: " + avg.toFixed(2));
 
   setTimeLeft(30);
   setLocked(false);
-};
+
+}, [scores, currentIndex, queue, token]);
+
 
 // const nextQuestion = () => {
 //   const next = currentIndex + 1;
@@ -622,23 +617,6 @@ const clearLeaderboard = () => {
     .catch(() => alert("Clear failed"));
 };
 
-const clearHistory = () => {
-  fetch(`${API_URL}/clear-results`, {
-    method: "DELETE",
-    headers: {
-      "Authorization": "Bearer " + token
-    }
-  })
-  .then(res => res.json())
-  .then(data => {
-    if (data.message === "Unauthorized") {
-      alert("Admin login required");
-      return;
-    }
-
-    fetchHistory();
-  });
-};
 
 const deleteLeaderboard = (id) => {
   fetch(`${API_URL}/delete-leaderboard/${id}`, {
@@ -687,7 +665,7 @@ useEffect(() => {
   }, 1000);
 
   return () => clearTimeout(timer);
-}, [timeLeft, mode]);
+}, [timeLeft, mode, handleAutoNext]);
 
 // if (!loggedIn) {
 //   return (
@@ -1131,7 +1109,9 @@ return (
       disabled={locked}
     />
 
-    <button onClick={startListening}>🎤 Speak</button>
+    <button onClick={startListening}>
+      {listening ? "🎙 Listening..." : "🎤 Speak"}
+    </button>
     <button onClick={submitAnswer} disabled={locked}>Submit</button>
 
     <button onClick={endInterview} className="danger">
@@ -1186,7 +1166,9 @@ return (
       rows={4}
     />
 
-    <button onClick={startListening}>🎤 Speak</button>
+    <button onClick={startListening}>
+  {listening ? "🎙 Listening..." : "🎤 Speak"}
+</button>
 <button onClick={submitAnswer}>Submit</button>
 
 {mode === "quick" && (
