@@ -970,7 +970,7 @@ return (
   <div className="container">
     
     <div className="header">
-  <h1>🎯 Interview Simulator</h1>
+  <h1>Interview Simulator</h1>
 
   {token && (
     <button className="logout-btn" onClick={logout}>
@@ -990,72 +990,117 @@ return (
 )}
 
 {page === "home" && (
-  <>
+  <div className="modern-home">
 
-    <div className="dashboard-hero">
+    {/* SIDEBAR */}
+    <aside className="sidebar">
 
-      <h1>
-        Welcome back, {name || "Student"} 👋
-      </h1>
+      <h2 className="sidebar-logo">
+        🎯 AI Interview
+      </h2>
 
-      <p>
-        Ready to practice your next interview?
-      </p>
+      <button
+        className="sidebar-btn active"
+        onClick={() => setPage("home")}
+      >
+        🏠 Home
+      </button>
 
-    </div>
-
-    <div className="dashboard-grid">
-
-      <div
-        className="dashboard-card"
+      <button
+        className="sidebar-btn"
         onClick={() => setPage("interview")}
       >
-        <h2>🎯 Start Interview</h2>
+        🎤 Interview
+      </button>
 
-        <p>
-          Begin full AI mock interview with timer
-          and scoring.
-        </p>
-      </div>
-
-      <div
-        className="dashboard-card"
+      <button
+        className="sidebar-btn"
         onClick={() => setPage("practice")}
       >
-        <h2>⚡ Quick Practice</h2>
+        ⚡ Practice
+      </button>
 
-        <p>
-          Practice topic-wise technical questions.
-        </p>
-      </div>
-
-      <div
-        className="dashboard-card"
+      <button
+        className="sidebar-btn"
         onClick={() => setPage("dashboard")}
       >
-        <h2>📊 Dashboard</h2>
-
-        <p>
-          View leaderboard and interview history.
-        </p>
-      </div>
+        📊 Dashboard
+      </button>
 
       {role === "admin" && (
-        <div
-          className="dashboard-card"
+        <button
+          className="sidebar-btn"
           onClick={() => setPage("admin")}
         >
-          <h2>⚙ Admin Panel</h2>
-
-          <p>
-            Manage users, questions, and results.
-          </p>
-        </div>
+          ⚙ Admin
+        </button>
       )}
 
-    </div>
+    </aside>
 
-  </>
+    {/* MAIN CONTENT */}
+    <main className="main-home">
+
+      <div className="hero-panel">
+
+        <div className="hero-badge">
+          🚀 AI Powered Career Preparation
+        </div>
+
+        <h1>
+          Welcome back,
+          <br />
+          {name || "Student"} 👋
+        </h1>
+
+        <p>
+          Practice interviews, improve communication,
+          and prepare for real technical rounds using AI.
+        </p>
+
+        <div className="hero-actions">
+
+          <button
+            className="big-action"
+            onClick={() => setPage("interview")}
+          >
+            🎯 Start Mock Interview
+          </button>
+
+          <button
+            className="big-action secondary-action"
+            onClick={() => setPage("practice")}
+          >
+            ⚡ Quick Practice
+          </button>
+
+        </div>
+
+      </div>
+
+      {/* STATS */}
+      <div className="stats-grid">
+
+        <div className="stat-card">
+          <h3>10+</h3>
+          <p>Interview Questions</p>
+        </div>
+
+        <div className="stat-card">
+          <h3>AI</h3>
+          <p>Instant Feedback</p>
+        </div>
+
+        <div className="stat-card">
+          <h3>Voice</h3>
+          <p>Speech Recognition</p>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
 )}
 {/* <h2>🔐 Admin Login</h2>
 
