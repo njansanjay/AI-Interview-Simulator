@@ -259,7 +259,14 @@ body {
 
 .hero-content {
   max-width: 900px;
-  z-index: 2;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
 }
 
 .badge {
@@ -487,6 +494,34 @@ body {
 
   .logo {
     font-size: 22px;
+  }
+}
+
+.hero-logo {
+  width: 160px;
+  height: auto;
+
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 10px 25px rgba(16,185,129,0.25));
+
+  animation: floatLogo 4s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
   }
 }
 
