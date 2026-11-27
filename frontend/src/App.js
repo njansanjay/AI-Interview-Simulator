@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import API_URL from "./config";
 import "./App.css";
-import Landing, { AuthDialog, Brand, Icon } from "./Landing";
+import Landing, { AuthDialog, Brand } from "./Landing";
 import { ADMIN_PAGE, AnswerField, Feedback, ResultList, WORKSPACE_PAGES, WorkspaceShortcut } from "./WorkspaceUI";
 
 function App() {
@@ -764,31 +764,26 @@ useEffect(() => {
 
   const displayName = name || (role === "admin" ? "Admin" : "Student");
   const navItems = role === "admin" ? [...WORKSPACE_PAGES, ADMIN_PAGE] : WORKSPACE_PAGES;
-  const currentPage = navItems.find(item => item.id === page) || navItems[0];
   const inInterview = mode === "interview" && Boolean(question);
 
   return (
     <div className="workspace">
-      <aside className="sidebar">
-        <button className="brand-link ghost" onClick={() => setPage("home")}><Brand /></button>
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button className="brand-link ghost" onClick={() => setPage("home")}><Brand /></button>
+          <div className="account">
+            <span className="account-name">{displayName}</span>
+            <button className="secondary" onClick={logout}>Sign out</button>
+          </div>
+        </div>
         <nav className="workspace-nav" aria-label="Workspace navigation">
-          {navItems.map(({ id, title, icon }) => (
+          {navItems.map(({ id, title }) => (
             <button key={id} className="ghost" aria-current={page === id ? "page" : undefined} onClick={() => setPage(id)}>
-              <Icon name={icon} size={18} />{title}
+              {title}
             </button>
           ))}
         </nav>
-      </aside>
-
-      <div className="workspace-body">
-        <header className="workspace-header">
-          <div className="workspace-breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>{currentPage.title}</strong></div>
-          <div className="account">
-            <span className="avatar" aria-hidden="true">{displayName.trim().charAt(0).toUpperCase() || "S"}</span>
-            <span className="account-name">{displayName}</span>
-            <button className="ghost" onClick={logout}><Icon name="logout" size={17} /> <span>Sign out</span></button>
-          </div>
-        </header>
+      </header>
 
         <main className="workspace-main">
           {page === "home" && (
@@ -799,20 +794,20 @@ useEffect(() => {
                   <h2 id="interview-banner-title">Timed mock interview</h2>
                   <p>Practice under a timer and review AI feedback after each answer.</p>
                   <button onClick={() => setPage("interview")}>
-                    {inInterview ? "Resume interview" : "Set up interview"}<Icon name="arrow" size={19} />
+                    {inInterview ? "Resume interview" : "Set up interview"}
                   </button>
                 </div>
-                <div className="banner-details">
-                  <div><strong>{queue.length && inInterview ? queue.length : 10}</strong><span>Questions</span></div>
-                  <div><strong>30s</strong><span>Per question</span></div>
-                </div>
+                <dl className="banner-details">
+                  <div><dt>Questions</dt><dd>{queue.length && inInterview ? queue.length : 10}</dd></div>
+                  <div><dt>Per question</dt><dd>30 seconds</dd></div>
+                </dl>
               </section>
               <section className="dashboard-section" aria-labelledby="home-options">
                 <h2 id="home-options">Practice and progress</h2>
-                <div className="dashboard-grid">
-                  <WorkspaceShortcut icon="practice" title="Quick Practice" description="Focus on one topic at a time." onClick={() => setPage("practice")} />
-                  <WorkspaceShortcut icon="performance" title="Performance" description="View interview history and the leaderboard." onClick={() => setPage("dashboard")} />
-                  {role === "admin" && <WorkspaceShortcut icon="admin" title="Admin" description="Manage questions, users, and results." onClick={() => setPage("admin")} />}
+                <div className="shortcut-list">
+                  <WorkspaceShortcut title="Quick Practice" description="Focus on one topic at a time." onClick={() => setPage("practice")} />
+                  <WorkspaceShortcut title="Performance" description="View interview history and the leaderboard." onClick={() => setPage("dashboard")} />
+                  {role === "admin" && <WorkspaceShortcut title="Admin" description="Manage questions, users, and results." onClick={() => setPage("admin")} />}
                 </div>
               </section>
             </>
@@ -826,13 +821,13 @@ useEffect(() => {
                   <h2 id="setup-heading">Interview setup</h2>
                   <form onSubmit={event => { event.preventDefault(); if (name.trim()) startInterview(); }}>
                     <label>Your name<input value={name} onChange={event => setName(event.target.value)} required /></label>
-                    <button>Start interview <Icon name="arrow" size={17} /></button>
+                    <button>Start interview</button>
                   </form>
                 </section>
               )}
               {inInterview && (
                 <section className="card question-box" aria-labelledby="interview-question">
-                  <div className="question-meta"><strong>Question {currentIndex + 1} of {queue.length || 10}</strong><span className={`timer${timeLeft <= 5 ? " timer-low" : ""}`}><Icon name="clock" size={17} /> {timeLeft}s remaining</span></div>
+                  <div className="question-meta"><strong>Question {currentIndex + 1} of {queue.length || 10}</strong><span className={`timer${timeLeft <= 5 ? " timer-low" : ""}`}>{timeLeft}s remaining</span></div>
                   <progress value={currentIndex + 1} max={queue.length || 10} aria-label="Interview progress" />
                   <h2 id="interview-question">{question}</h2>
                   <AnswerField value={answer} onChange={setAnswer} onSpeak={startListening} onSubmit={submitAnswer} listening={listening} disabled={locked} />
@@ -847,7 +842,7 @@ useEffect(() => {
             <>
               <div className="page-heading"><h1>Quick Practice</h1><p>Choose a topic and work through questions at your own pace.</p></div>
               {inInterview ? (
-                <section className="card form-card"><h2>Interview in progress</h2><p>Finish your timed session to start Quick Practice.</p><button onClick={() => setPage("interview")}>Resume interview <Icon name="arrow" size={17} /></button></section>
+                <section className="card form-card"><h2>Interview in progress</h2><p>Finish your timed session to start Quick Practice.</p><button onClick={() => setPage("interview")}>Resume interview</button></section>
               ) : (
                 <>
                   <section className="card form-card" aria-labelledby="practice-topic">
@@ -856,7 +851,7 @@ useEffect(() => {
                       <label>Topic<input list="practice-topics" placeholder="Example: os" value={topic} onChange={event => setTopic(event.target.value)} required /></label>
                       <datalist id="practice-topics"><option value="os">Operating systems</option><option value="dbms">Database management</option><option value="oops">Object-oriented programming</option></datalist>
                       {invalidTopic && <p className="notice" role="status">No questions found. Try os, dbms, or oops.</p>}
-                      <button>Generate question <Icon name="arrow" size={17} /></button>
+                      <button>Generate question</button>
                     </form>
                   </section>
                   {quickQuestion && (
@@ -864,7 +859,7 @@ useEffect(() => {
                       <h2 id="practice-question">{quickQuestion}</h2>
                       <AnswerField value={answer} onChange={setAnswer} onSpeak={startListening} onSubmit={submitAnswer} listening={listening} />
                       <Feedback result={result} />
-                      {mode === "quick" && <div className="question-end"><button className="secondary" onClick={generateQuestion}>Next question <Icon name="arrow" size={17} /></button></div>}
+                      {mode === "quick" && <div className="question-end"><button className="secondary" onClick={generateQuestion}>Next question</button></div>}
                     </section>
                   )}
                 </>
@@ -935,7 +930,6 @@ useEffect(() => {
             </>
           )}
         </main>
-      </div>
     </div>
   );
 }

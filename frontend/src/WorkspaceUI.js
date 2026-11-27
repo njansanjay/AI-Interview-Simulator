@@ -1,20 +1,19 @@
 import { Icon } from "./Landing";
 
 export const WORKSPACE_PAGES = [
-  { id: "home", title: "Overview", icon: "home" },
-  { id: "interview", title: "Mock interview", icon: "interview" },
-  { id: "practice", title: "Quick Practice", icon: "practice" },
-  { id: "dashboard", title: "Performance", icon: "performance" },
+  { id: "home", title: "Overview" },
+  { id: "interview", title: "Mock interview" },
+  { id: "practice", title: "Quick Practice" },
+  { id: "dashboard", title: "Performance" },
 ];
 
-export const ADMIN_PAGE = { id: "admin", title: "Admin", icon: "admin" };
+export const ADMIN_PAGE = { id: "admin", title: "Admin" };
 
-export function WorkspaceShortcut({ icon, title, description, onClick }) {
+export function WorkspaceShortcut({ title, description, onClick }) {
   return (
     <button className="workspace-shortcut" onClick={onClick}>
-      <span className="icon-tile"><Icon name={icon} /></span>
       <span className="shortcut-copy"><strong>{title}</strong><span>{description}</span></span>
-      <Icon name="arrow" size={19} />
+      <Icon name="chevron" size={16} />
     </button>
   );
 }

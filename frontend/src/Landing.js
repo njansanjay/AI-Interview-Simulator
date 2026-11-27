@@ -2,16 +2,9 @@ import { useEffect, useRef } from "react";
 import { GoogleLogin } from "@react-oauth/google";
 
 const iconPaths = {
-  arrow: "M4 12h15m-6-6 6 6-6 6",
-  home: "m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",
-  interview: "M8 5h8m-8 5h8m-8 5h5M5 2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z",
-  practice: "m13 2-9 12h7l-1 8 10-12h-7l1-8Z",
-  performance: "M4 3v17h17M8 15l4-4 3 2 5-6m-4 0h4v4",
-  admin: "M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Zm-3-10 2 2 4-4",
-  clock: "M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+  chevron: "m9 5 7 7-7 7",
   microphone: "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0V5ZM5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6",
   close: "m6 6 12 12M18 6 6 18",
-  logout: "M12 4H4v16h8m-2-8h11m-4-4 4 4-4 4",
 };
 
 export function Icon({ name, size = 22 }) {
@@ -23,18 +16,13 @@ export function Icon({ name, size = 22 }) {
 }
 
 export function Brand() {
-  return (
-    <span className="brand">
-      <span className="brand-mark"><Icon name="interview" size={19} /></span>
-      <span>AI Interview Simulator</span>
-    </span>
-  );
+  return <span className="brand">AI Interview Simulator</span>;
 }
 
 const features = [
-  { icon: "practice", title: "Quick Practice", description: "Work through technical questions one topic at a time." },
-  { icon: "clock", title: "Timed mock interviews", description: "Practice a full set of questions under interview conditions." },
-  { icon: "performance", title: "AI feedback", description: "Get a score and feedback on written or spoken answers." },
+  { title: "Quick Practice", description: "Work through technical questions one topic at a time." },
+  { title: "Timed mock interviews", description: "Practice a full set of questions under interview conditions." },
+  { title: "AI feedback", description: "Get a score and feedback on written or spoken answers." },
 ];
 
 export default function Landing({ onSignIn, onSignUp, children }) {
@@ -46,7 +34,7 @@ export default function Landing({ onSignIn, onSignUp, children }) {
           <a className="site-nav-link" href="#features">How it works</a>
           <div className="button-row">
             <button className="ghost" onClick={onSignIn}>Sign in</button>
-            <button onClick={onSignUp}>Get started <Icon name="arrow" size={17} /></button>
+            <button onClick={onSignUp}>Get started</button>
           </div>
         </div>
       </header>
@@ -57,7 +45,7 @@ export default function Landing({ onSignIn, onSignUp, children }) {
             <h1 id="landing-title">Get ready for your<br className="hero-break" /> next <em>interview.</em></h1>
             <p>Answer real technical questions, practice speaking under a timer, and see where you can improve with AI feedback.</p>
             <div className="button-row hero-actions">
-              <button onClick={onSignUp}>Start practicing <Icon name="arrow" size={19} /></button>
+              <button onClick={onSignUp}>Start practicing</button>
               <a className="text-link" href="#features">Explore features</a>
             </div>
           </div>
@@ -69,31 +57,28 @@ export default function Landing({ onSignIn, onSignUp, children }) {
               <span className="art-orbit" />
               <span className="art-steps" />
             </div>
-            <div className="preview-note preview-note-voice"><span className="icon-tile"><Icon name="microphone" size={19} /></span><strong>Voice practice</strong></div>
             <div className="preview-card">
               <div className="preview-header">
-                <span className="icon-tile"><Icon name="interview" size={21} /></span>
                 <div><strong>Mock interview</strong><span>Sample question</span></div>
-                <span className="preview-time"><Icon name="clock" size={15} /> 0:30</span>
+                <span className="preview-time">0:30</span>
               </div>
               <div className="preview-body">
                 <span className="preview-topic">OPERATING SYSTEMS</span>
                 <p>What is the difference between a process and a thread?</p>
-                <div className="preview-answer"><Icon name="microphone" size={18} /> Type or speak your answer</div>
+                <div className="preview-answer">Type or speak your answer</div>
               </div>
               <div className="preview-footer"><span>Question 1 of 10</span><div className="preview-progress" /></div>
             </div>
-            <div className="preview-note preview-note-score"><span className="icon-tile"><Icon name="performance" size={19} /></span><strong>AI feedback</strong></div>
           </div>
         </section>
 
         <section id="features" className="feature-section" aria-labelledby="features-title">
           <h2 id="features-title">Practice your way</h2>
           <div className="feature-grid">
-            {features.map(({ icon, title, description }) => (
-              <article className="feature" key={icon}>
-                <span className="icon-tile"><Icon name={icon} /></span>
-                <div><h3>{title}</h3><p>{description}</p></div>
+            {features.map(({ title, description }) => (
+              <article className="feature" key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </article>
             ))}
           </div>
@@ -119,11 +104,10 @@ export function AuthDialog({ mode, action, onModeChange, onActionChange, onClose
   return (
     <dialog ref={dialogRef} className="auth-dialog" aria-labelledby="auth-title" onCancel={onClose}>
       <div className="auth-heading">
-        <span className="icon-tile"><Icon name="interview" /></span>
+        <h2 id="auth-title">{title}</h2>
         <button className="ghost icon-button" aria-label="Close sign-in dialog" onClick={onClose}><Icon name="close" /></button>
       </div>
-      <h2 id="auth-title">{title}</h2>
-      <div className="auth-options" aria-label="Account type">
+      <div className="auth-options" role="group" aria-label="Account type">
         <button className="ghost" aria-pressed={!isAdmin} disabled={pending} onClick={() => onModeChange("student")}>Student</button>
         <button className="ghost" aria-pressed={isAdmin} disabled={pending} onClick={() => onModeChange("admin")}>Admin</button>
       </div>
