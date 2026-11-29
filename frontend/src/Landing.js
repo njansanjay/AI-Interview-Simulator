@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import WorldScene from "./WorldScene";
 import { GoogleLogin } from "@react-oauth/google";
 
 const iconPaths = {
@@ -16,74 +17,98 @@ export function Icon({ name, size = 22 }) {
 }
 
 export function Brand() {
-  return <span className="brand">AI Interview Simulator</span>;
+  return <span className="brand"><span className="grass-block" aria-hidden="true"/><span>InterviewCraft<small>AI INTERVIEW SIMULATOR</small></span></span>;
 }
 
-const features = [
-  { title: "Quick Practice", description: "Work through technical questions one topic at a time." },
-  { title: "Timed mock interviews", description: "Practice a full set of questions under interview conditions." },
-  { title: "AI feedback", description: "Get a score and feedback on written or spoken answers." },
-];
-
-export default function Landing({ onSignIn, onSignUp, children }) {
+export default function Landing({ onSignIn, onSignUp, onSelectTopic, children }) {
   return (
-    <div className="landing">
-      <header className="site-header">
-        <div className="site-header-inner">
-          <a className="brand-link" href="#top"><Brand /></a>
-          <a className="site-nav-link" href="#features">How it works</a>
-          <div className="button-row">
-            <button className="ghost" onClick={onSignIn}>Sign in</button>
-            <button onClick={onSignUp}>Get started</button>
-          </div>
+    <div className="landing-shell" id="home">
+
+      {/* NAVBAR */}
+      <nav className="navbar">
+        <a className="brand-link" href="#home"><Brand /></a><div className="nav-links"><a href="#features">How it works</a><a href="#worlds">Explore worlds</a></div>
+
+        <div>
+          <button
+            className="secondary"
+            onClick={onSignIn}
+          >
+            Login
+          </button>
+
+          <button
+            onClick={onSignUp}
+          >
+            Signup
+          </button>
         </div>
-      </header>
+      </nav>
 
-      <main id="top" className="site-main">
-        <section className="landing-hero" aria-labelledby="landing-title">
-          <div className="hero-copy">
-            <h1 id="landing-title">Get ready for your<br className="hero-break" /> next <em>interview.</em></h1>
-            <p>Answer real technical questions, practice speaking under a timer, and see where you can improve with AI feedback.</p>
-            <div className="button-row hero-actions">
-              <button onClick={onSignUp}>Start practicing</button>
-              <a className="text-link" href="#features">Explore features</a>
-            </div>
-          </div>
+      {/* HERO SECTION */}
+<section className="hero">
 
-          <div className="preview-stage">
-            <div className="preview-art" aria-hidden="true">
-              <span className="art-grid" />
-              <span className="art-sunset" />
-              <span className="art-orbit" />
-              <span className="art-steps" />
-            </div>
-            <div className="preview-card">
-              <div className="preview-header">
-                <div><strong>Mock interview</strong><span>Sample question</span></div>
-                <span className="preview-time">0:30</span>
-              </div>
-              <div className="preview-body">
-                <span className="preview-topic">OPERATING SYSTEMS</span>
-                <p>What is the difference between a process and a thread?</p>
-                <div className="preview-answer">Type or speak your answer</div>
-              </div>
-              <div className="preview-footer"><span>Question 1 of 10</span><div className="preview-progress" /></div>
-            </div>
-          </div>
-        </section>
+  <div className="hero-art"><WorldScene /></div>
+  <div className="hero-content">
+    <div className="eyebrow"><span className="status-dot"/> YOUR NEXT CHAPTER STARTS HERE</div>
+    <h1>Build skills.<br/>Craft answers.<br/><span>Level up.</span></h1>
+    <p>Great interviews are built, one answer at a time. Explore technical questions, practice with AI, and craft your next opportunity.</p>
+    <div className="hero-buttons">
+      <button className="hero-btn" onClick={onSignIn}>Start your adventure <span aria-hidden="true">&#8599;</span></button>
+      <a className="text-link" href="#features"><span className="play-icon">&#8599;</span> How it works</a>
+    </div>
+    <div className="hero-note"><span>&#8599;</span> Your pace. Your progress. Your world.</div>
+  </div>
+  <div className="world-caption"><span className="status-dot"/> OVERWORLD <span>01 / A fresh start</span></div>
 
-        <section id="features" className="feature-section" aria-labelledby="features-title">
-          <h2 id="features-title">Practice your way</h2>
-          <div className="feature-grid">
-            {features.map(({ title, description }) => (
-              <article className="feature" key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      </main>
+</section>
+
+      {/* FEATURES */}
+<div className="section-heading" id="features"><span className="eyebrow">A LITTLE PRACTICE. A BIGGER WORLD.</span><h2>Everything you need to grow.</h2><p>Gather knowledge. Put it to work. See how far you can go.</p></div>
+<section className="features">
+
+  <div className="feature-card">
+    <div className="icon">🎤</div>
+    <h3>Voice Interviews</h3>
+    <p>
+      Answer questions naturally using speech recognition.
+    </p>
+  </div>
+
+  <div className="feature-card">
+    <div className="icon">🤖</div>
+    <h3>AI Feedback</h3>
+    <p>
+      Get instant scoring and feedback for every response.
+    </p>
+  </div>
+
+  <div className="feature-card">
+    <div className="icon">⚡</div>
+    <h3>Quick Practice</h3>
+    <p>
+      Generate topic-based interview questions instantly.
+    </p>
+  </div>
+
+  <div className="feature-card">
+    <div className="icon">🏆</div>
+    <h3>Leaderboard</h3>
+    <p>
+      Track performance and compete with other students.
+    </p>
+  </div>
+
+</section>
+
+      <section className="worlds-section" id="worlds">
+        <div className="section-heading"><span className="eyebrow">CHOOSE YOUR BIOME</span><h2>A world of things to learn.</h2></div>
+        <div className="biome-grid">{[
+          ["forest", "01", "Operating Systems", "Explore processes, memory & scheduling.", "os"],
+          ["desert", "02", "Databases", "Dig into queries, keys & transactions.", "dbms"],
+          ["snow", "03", "Object-Oriented Design", "Build with classes, objects & patterns.", "oops"]
+        ].map(([biome, number, title, description, value]) => <button className={"biome-card " + biome} key={biome} onClick={() => { onSelectTopic(value); onSignIn(); }}><div className="biome-art"><span className="pixel-tree"/><span className="biome-number">WORLD {number}</span></div><div className="biome-copy"><h3>{title}</h3><p>{description}</p><span className="biome-arrow">&#8599;</span></div></button>)}</div>
+      </section>
+      <footer className="site-footer"><span className="brand"><span className="grass-block"/> InterviewCraft</span><p>Build confidence, one block at a time.</p><small>An independent Minecraft-inspired interview experience.</small></footer>
       {children}
     </div>
   );
@@ -103,6 +128,8 @@ export function AuthDialog({ mode, action, onModeChange, onActionChange, onClose
 
   return (
     <dialog ref={dialogRef} className="auth-dialog" aria-labelledby="auth-title" onCancel={onClose}>
+      <div className="auth-landscape"><WorldScene /></div>
+      <span className="eyebrow">WELCOME TO YOUR WORLD</span>
       <div className="auth-heading">
         <h2 id="auth-title">{title}</h2>
         <button className="ghost icon-button" aria-label="Close sign-in dialog" onClick={onClose}><Icon name="close" /></button>

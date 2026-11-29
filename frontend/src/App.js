@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import API_URL from "./config";
 import "./App.css";
+import WorldScene from "./WorldScene";
 import Landing, { AuthDialog, Brand } from "./Landing";
 import { ADMIN_PAGE, AnswerField, Feedback, ResultList, WORKSPACE_PAGES, WorkspaceShortcut } from "./WorkspaceUI";
 
@@ -740,7 +741,7 @@ useEffect(() => {
 
   if (!token) {
     return (
-      <Landing onSignIn={() => openAuth("login")} onSignUp={() => openAuth("signup")}>
+      <Landing onSelectTopic={setTopic} onSignIn={() => openAuth("login")} onSignUp={() => openAuth("signup")}>
         {showAuth && (
           <AuthDialog
             mode={loginMode}
@@ -788,7 +789,7 @@ useEffect(() => {
         <main className="workspace-main">
           {page === "home" && (
             <>
-              <div className="page-heading"><h1>Welcome back, {displayName}.</h1></div>
+              <div className="dashboard-hero"><div className="dashboard-art"><WorldScene /></div><span className="eyebrow">YOUR BASE CAMP</span><h1>Welcome back,<br/><span>{displayName}.</span></h1><p>Your next level starts with a little practice. Choose your quest below.</p></div>
               <section className="interview-banner" aria-labelledby="interview-banner-title">
                 <div className="banner-copy">
                   <h2 id="interview-banner-title">Timed mock interview</h2>

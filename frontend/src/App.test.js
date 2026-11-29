@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
+jest.mock("@react-oauth/google", () => ({ GoogleLogin: () => <button>Google sign in</button> }));
 
 beforeEach(() => {
   localStorage.clear();
@@ -10,9 +11,9 @@ beforeEach(() => {
 test("opens the account creation form and lets users switch to admin sign in", () => {
   render(<App />);
 
-  expect(screen.getByRole("heading", { level: 1, name: /get ready for your next interview/i })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /explore features/i })).toHaveAttribute("href", "#features");
-  fireEvent.click(screen.getByRole("button", { name: /start practicing/i }));
+  expect(screen.getByRole("heading", { level: 1, name: /build skills/i })).toBeInTheDocument();
+  expect(screen.getAllByRole("link", { name: /how it works/i })[0]).toHaveAttribute("href", "#features");
+  fireEvent.click(screen.getByRole("button", { name: /signup/i }));
 
   const dialog = screen.getByRole("dialog", { name: /create your account/i });
   expect(within(dialog).getByLabelText(/email address/i)).toBeRequired();
@@ -39,4 +40,12 @@ test("opens interview setup and quick practice from the signed-in workspace", ()
   expect(quickPractice).toHaveAttribute("aria-current", "page");
   expect(screen.getByRole("heading", { level: 1, name: "Quick Practice" })).toBeInTheDocument();
   expect(within(navigation).queryByRole("button", { name: "Admin" })).not.toBeInTheDocument();
+});
+
+test("keeps admin question and user tools available", () => {
+  localStorage.setItem("token", "test-token"); localStorage.setItem("role", "admin");
+  render(<App />);
+  fireEvent.click(within(screen.getByRole("navigation", { name: /workspace navigation/i })).getByRole("button", { name: "Admin" }));
+  expect(screen.getByRole("button", { name: "Add question" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Load users" })).toBeInTheDocument();
 });
